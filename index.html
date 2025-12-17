@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bistro at the Gardens | Fresh Breakfast & Catering in Reno, NV</title>
+    <meta name="description" content="Bistro at the Gardens offers fresh breakfast, lunch, and premium catering services in Reno, NV. Order catering or visit us at Airport Gardens.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2C5F2D;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #D4A574;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #2C5F2D;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 95, 45, 0.7), rgba(44, 95, 45, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%232C5F2D" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 5% 120px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #D4A574;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c59563;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2C5F2D;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+            background: #f9f9f9;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2C5F2D;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #D4A574;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #2C5F2D;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            color: #2C5F2D;
+            margin-bottom: 1.5rem;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: #f9f9f9;
+            padding: 80px 5%;
+        }
+
+        .menu h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2C5F2D;
+            margin-bottom: 3rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item h3 {
+            color: #2C5F2D;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .menu-item p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item .price {
+            color: #D4A574;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Catering Section */
+        .catering {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .catering-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .catering h2 {
+            font-size: 2.5rem;
+            color: #2C5F2D;
+            margin-bottom: 1.5rem;
+        }
+
+        .catering ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .catering li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .catering li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #D4A574;
+            font-weight: bold;
+        }
+
+        .catering-image {
+            background: linear-gradient(rgba(212, 165, 116, 0.1), rgba(212, 165, 116, 0.1)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23D4A574" width="400" height="300"/></svg>');
+            height: 400px;
+            border-radius: 15px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: #2C5F2D;
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .reviews h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stars {
+            color: #D4A574;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .reviewer {
+            font-weight: bold;
+            color: #D4A574;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2C5F2D;
+            margin-bottom: 3rem;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2C5F2D;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #D4A574;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+        }
+
+        .info-item h3 {
+            color: #2C5F2D;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-item h3 i {
+            color: #D4A574;
+        }
+
+        .info-item p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .info-item a {
+            color: #D4A574;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-item a:hover {
+            color: #c59563;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a3a1b;
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #D4A574;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: #D4A574;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #c59563;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.1);
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .catering-content,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .catering-image {
+                height: 300px;
+            }
+
+            .social-links {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Bistro at the Gardens</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#catering">Catering</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Fresh. Local. Delicious.</h1>
+        <p>Experience the finest breakfast and lunch at Reno's Airport Gardens. Now offering premium catering services for your special events.</p>
+        <div class="cta-buttons">
+            <a href="#contact" class="btn btn-primary">Order Catering Now</a>
+            <a href="tel:7753794993" class="btn btn-secondary">Call Us: (775) 379-4993</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Choose Bistro at the Gardens?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                <h3>Fresh Ingredients</h3>
+                <p>Locally-sourced, organic produce in every dish</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Expert Chefs</h3>
+                <p>Culinary excellence with every meal we serve</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-concierge-bell"></i></div>
+                <h3>Catering Services</h3>
+                <p>Professional catering for any size event</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h3>Fast Service</h3>
+                <p>Quick turnaround without compromising quality</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>Welcome to Bistro at the Gardens</h2>
+        <p>For years, we've been serving Reno's finest breakfast and lunch using fresh, locally-sourced ingredients. From our signature bagels to our gourmet sandwiches, every dish is crafted with care and passion. Whether you're stopping by for a quick breakfast or planning a catered event, we're here to make every meal memorable.</p>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <h2>Our Menu Highlights</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>Plain Toasted Bagel</h3>
+                <p>Freshly baked daily, perfectly toasted</p>
+                <p class="price">$2.50</p>
+            </div>
+            <div class="menu-item">
+                <h3>Bagel with Cream Cheese</h3>
+                <p>Your choice of bagel with premium cream cheese</p>
+                <p class="price">$3.50</p>
+            </div>
+            <div class="menu-item">
+                <h3>Bagel with Smoked Salmon</h3>
+                <p>Cream cheese, capers, and red onion</p>
+                <p class="price">$10.50</p>
+            </div>
+            <div class="menu-item">
+                <h3>Avocado Toast</h3>
+                <p>Avocado, tomato, balsamic glaze on whole wheat</p>
+                <p class="price">$7.50</p>
+            </div>
+            <div class="menu-item">
+                <h3>Classic BLT</h3>
+                <p>Tomato, mayo, iceberg lettuce, bacon</p>
+                <p class="price">$9.50</p>
+            </div>
+            <div class="menu-item">
+                <h3>Breakfast Melt</h3>
+                <p>Egg, Havarti cheese, avocado, tomato</p>
+                <p class="price">$11.50</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catering Section -->
+    <section id="catering" class="catering">
+        <div class="catering-content">
+            <div>
+                <h2>Premium Catering Services</h2>
+                <p>Make your next event unforgettable with our professional catering services. From corporate meetings to family celebrations, we bring the same quality and care to every occasion.</p>
+                <ul>
+                    <li>Corporate breakfast meetings</li>
+                    <li>Office lunch deliveries</li>
+                    <li>Private parties and celebrations</li>
+                    <li>Custom menu options available</li>
+                    <li>Professional setup and service</li>
+                    <li>Accommodates dietary restrictions</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" style="margin-top: 1rem;">Request Catering Quote</a>
+            </div>
+            <div class="catering-image"></div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <h2>What Our Customers Say</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Best bagels in Reno! Fresh ingredients, friendly service, and the catering for our office event was perfect. Highly recommend!"</p>
+                <p class="reviewer">— Sarah M.</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"The breakfast melts are incredible! We order catering from Bistro at least twice a month for our team meetings. Never disappoints."</p>
+                <p class="reviewer">— James R.</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Hidden gem at Airport Gardens! The smoked salmon bagel is to die for. Their catering made our event a huge success."</p>
+                <p class="reviewer">— Maria L.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-wrapper">
+            <div class="contact-form">
+                <form id="contactForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your catering needs or general inquiry..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <div class="info-item">
+                    <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                    <p>Airport Gardens 105<br>
+                    Aeroplaza Way Suite 104<br>
+                    Reno, NV 89502</p>
+                    <a href="https://maps.google.com/?q=Airport+Gardens+105+Aeroplaza+Way+Suite+104+Reno+NV+89502" target="_blank" style="display: inline-block; margin-top: 0.5rem;">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+
+                <div class="info-item">
+                    <h3><i class="fas fa-clock"></i> Hours</h3>
+                    <p>Monday - Friday: 6:00 AM - 3:00 PM<br>
+                    Saturday - Sunday: Closed</p>
+                </div>
+
+                <div class="info-item">
+                    <h3><i class="fas fa-phone"></i> Contact</h3>
+                    <p>Phone: <a href="tel:7753794993">(775) 379-4993</a><br>
+                    Email: <a href="mailto:info@bistroatthegardens.com">info@bistroatthegardens.com</a><br>
+                    Catering: <a href="mailto:catering@bistroatthegardens.com">catering@bistroatthegardens.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://facebook.com/bistroatthegardens" target="_blank" aria-label="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://instagram.com/bistroatthegardens" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://twitter.com/bistrogardens" target="_blank" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="mailto:info@bistroatthegardens.com" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <p>&copy; 2024 Bistro at the Gardens. All rights reserved.</p>
+            <p>Airport Gardens 105, Aeroplaza Way Suite 104, Reno, NV 89502</p>
+            <p>Website by <a href="https://gtdigitalmarket.com">GT Digital Marketing Agency</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Form submission
+        function submitForm(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value
+            };
+
+            // In production, this would send to your backend/email service
+            console.log('Form submitted:', formData);
+            
+            // Show success message
+            alert('Thank you for contacting us! We\'ll get back to you within 24 hours.');
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+
+</body>
+</html>
